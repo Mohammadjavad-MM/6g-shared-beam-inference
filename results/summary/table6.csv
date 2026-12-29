@@ -1,0 +1,11 @@
+case,condition_5_ms,limit_average_delay_ms,limit_throughput_D_ms,limit_throughput_F_ms,gain_D_over_A_percent_at_1ms
+"Default, one request at a time",1.72,1.72,2.25,3.05,13.8
+"Default, batched",0.32,0.29,0.29,0.29,-3.9
+Wide beam used while waiting,,,2.24,2.98,2.4
+SNR of 15 dB,,,2.25,3.05,13.8
+SNR of 25 dB,,,2.26,3.06,13.8
+Newly trained network 1,,,2.25,3.03,13.8
+Newly trained network 2,,,2.26,3.06,13.8
+Newly trained network 3,,,2.25,3.03,13.8
+Newly trained network 4,,,2.24,3.01,13.8
+Newly trained network 5,,,2.25,3.05,13.8

@@ -1,0 +1,4 @@
+snr_db,method,rate_percent_of_ideal
+20,center of strongest wide beam,48.24
+20,neural network,87.69
+20,full sweep,96.72
