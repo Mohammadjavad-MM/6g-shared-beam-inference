@@ -1,7 +1,7 @@
-# Can 6G base stations share AI inference without losing beamforming gain?
+# When should 6G base stations share AI inference?
 
-Scripts and results for the article *Can 6G Base Stations Share AI Inference Without Losing
-Beamforming Gain? An Amazon EC2 Experiment* by Mohammadjavad Mirzazadeh, École de technologie
+Scripts and results for the article *When should 6G base stations share AI inference? Finding the
+break-even with Amazon EC2 measurements* by Mohammadjavad Mirzazadeh, École de technologie
 supérieure, Montréal.
 
 A base station can use a neural network to choose the beam for a moving user. The network can run
@@ -22,24 +22,26 @@ Amazon EC2 instances, then simulate four cells with those times.
 
 ## The files, in reading order
 
-In the code, a user is called a *car*, as in Figure 1 of the article.
+In the code, a user is called a *car*, as in Figure 1 of the article. Comments inside the scripts
+still use the section and table numbers of an earlier version. The last column below gives the
+place in the published article.
 
 | File | What it does | Article |
 |---|---|---|
-| `config.py` | Every setting of the simulation | Table 3 |
-| `channel.py` | Road, antenna, beams, beam coherence time | Section 2 |
-| `dataset.py` | User trajectories, noisy pilots, best beam | Sections 2, 4 |
-| `network.py` | The neural network: training and test | Tables 1, 4 |
-| `scheduler.py` | Queues and workers for runs A to F | Table 2 |
-| `metrics.py` | Throughput, beam loss, missed deadlines | Section 3 |
-| `simulate.py` | Runs A to F, one request at a time | Section 5 |
-| `batching.py` | The same runs with batches | Section 5 |
-| `robustness.py` | Hybrid design, spread requests, other SNRs, five new trainings | Figure 3, Table 6 |
-| `summarize.py` | Averages over the random seeds | Tables 5, 6 |
+| `config.py` | Every setting of the simulation | Table 5 |
+| `channel.py` | Road, antenna, beams, beam coherence time | "The simulated radio" |
+| `dataset.py` | User trajectories, noisy pilots, best beam | "The simulated radio", "The neural network" |
+| `network.py` | The neural network: training and test | Tables 4, 6 |
+| `scheduler.py` | Queues and workers for runs A to F | Table 1 |
+| `metrics.py` | Throughput, beam loss, missed deadlines | "What I compared" |
+| `simulate.py` | Runs A to F, one request at a time | "Results", Table 7 |
+| `batching.py` | The same runs with batches | "Results", Tables 7, 8 |
+| `robustness.py` | Hybrid design, spread requests, other SNRs, five new trainings | Figure 3, Table 9 |
+| `summarize.py` | Averages over the random seeds | Tables 7, 8, 9 |
 | `plots.py` | Result figures | Figures 2, 3 |
-| `ec2_server.py`, `ec2_measure.py`, `ec2_batch.py` | Real service, network and batch times on EC2 | Section 4 |
+| `ec2_server.py`, `ec2_measure.py`, `ec2_batch.py` | Real service, network and batch times on EC2 | "What I measured", Table 3 |
 | `check.py` | Checks the code against formulas and numbers in the article | |
-| `aws/` | Scripts that start, prepare and delete the two instances | Section 4 |
+| `aws/` | Scripts that start, prepare and delete the two instances | "The EC2 setup", Table 2 |
 
 ## Redraw the figures from the recorded results
 
@@ -84,7 +86,7 @@ after 3 hours.
 - **Check:** new bursts of 1 to 32 requests. The simulated mean delay is within 2.7% of the
   measured one (`results/simulator_check.csv`).
 
-Known open point: a batch of one request took 0.44 ms, but a single request about 0.31 ms. We could
+Known open point: a batch of one request took 0.44 ms, but a single request about 0.31 ms. I could
 not explain the difference.
 
 `results/` holds every recorded time and the simulation output. The trained weights are not
